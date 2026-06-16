@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusFlow | Professional Pomodoro & Work Log</title>
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <header class="app-header">
+            <div class="logo-container">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <h1 class="logo-text">Focus<span>Flow</span></h1>
+            </div>
+            <div class="header-tagline">Formal Pomodoro & Productivity Logger</div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            <!-- Left Pane: Timer Control -->
+            <section class="timer-pane glass-card">
+                <!-- Mode Toggles -->
+                <div class="timer-modes">
+                    <button id="mode-pomodoro" class="mode-btn active" data-mode="pomodoro">Focus</button>
+                    <button id="mode-short" class="mode-btn" data-mode="short">Short Break</button>
+                    <button id="mode-long" class="mode-btn" data-mode="long">Long Break</button>
+                </div>
+
+                <!-- Circular Visual Timer -->
+                <div class="timer-visual-container">
+                    <svg class="timer-svg" viewBox="0 0 200 200">
+                        <circle class="timer-circle-bg" cx="100" cy="100" r="88" />
+                        <circle id="timer-progress" class="timer-circle-fg" cx="100" cy="100" r="88" transform="rotate(-90 100 100)" />
+                    </svg>
+                    <div class="timer-time-display">
+                        <span id="timer-digits">25:00</span>
+                        <span id="timer-status-label" class="timer-status-text">Ready to Focus</span>
+                    </div>
+                </div>
+
+                <!-- Timer Action Controls -->
+                <div class="timer-controls">
+                    <button id="btn-reset" class="control-btn secondary" title="Reset Session">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 4v6h-6"></path>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                    </button>
+                    <button id="btn-toggle" class="control-btn primary" title="Start Session">
+                        <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        <svg id="pause-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                        <span id="btn-toggle-text">Start</span>
+                    </button>
+                    <button id="btn-skip" class="control-btn secondary" title="Skip Session">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                            <line x1="19" y1="5" x2="19" y2="19"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Active Task Info -->
+                <div class="active-task-wrapper">
+                    <div class="section-title-sm">Current Focus Area</div>
+                    <input type="text" id="current-task-input" placeholder="What are you focusing on?" value="Focus Session">
+                </div>
+            </section>
+
+            <!-- Right Pane: Statistics & Log History -->
+            <section class="dashboard-pane">
+                <!-- Statistics Row -->
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total Time Focused</span>
+                            <div class="stat-icon-wrapper text-indigo">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value"><span id="stat-total-hours">0.0</span> <span class="stat-unit">hrs</span></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Sessions Completed</span>
+                            <div class="stat-icon-wrapper text-emerald">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-sessions-count">0</div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Productive Streak</span>
+                            <div class="stat-icon-wrapper text-amber">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="stat-daily-avg">0.0 <span class="stat-unit">h/day</span></div>
+                    </div>
+                </div>
+
+                <!-- Logs Table / Workspace -->
+                <div class="logs-section glass-card">
+                    <div class="logs-header">
+                        <div class="logs-title-area">
+                            <h2 class="section-title">Work & Focus Logs</h2>
+                            <p class="section-subtitle">Database record of your completed sessions</p>
+                        </div>
+                        <div class="logs-actions">
+                            <button id="btn-manual-log" class="action-btn secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                Add Manual Log
+                            </button>
+                            <button id="btn-export-csv" class="action-btn secondary" title="Export to CSV">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                Export CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Bar -->
+                    <div class="filter-bar">
+                        <div class="search-wrapper">
+                            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            <input type="text" id="search-logs" placeholder="Search tasks or notes...">
+                        </div>
+                        <select id="filter-category" class="filter-select">
+                            <option value="all">All Categories</option>
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Writing">Writing</option>
+                            <option value="Meetings">Meetings</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Logs Table -->
+                    <div class="table-container">
+                        <table class="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Activity</th>
+                                    <th>Category</th>
+                                    <th>Duration</th>
+                                    <th>Notes</th>
+                                    <th class="actions-col"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-tbody">
+                                <!-- Loaded dynamically via JavaScript -->
+                                <tr class="empty-state">
+                                    <td colspan="6">
+                                        <div class="empty-message">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                                            <p>No work logs found. Complete a focus session to record activity!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Log Modal (Auto-pops or Manual) -->
+    <div id="log-modal" class="modal-overlay hidden">
+        <div class="modal-card glass-card animate-zoom">
+            <div class="modal-header">
+                <h3 id="modal-title" class="modal-title">Log Focused Activity</h3>
+                <button id="btn-close-modal" class="modal-close-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            <form id="log-form" class="modal-form">
+                <!-- Hidden input for manual/auto type checking -->
+                <input type="hidden" id="modal-log-id">
+
+                <div class="form-group">
+                    <label for="modal-task-name">Activity / Task Name *</label>
+                    <input type="text" id="modal-task-name" required placeholder="What did you work on?">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group col-6">
+                        <label for="modal-category">Category *</label>
+                        <select id="modal-category" required>
+                            <option value="Development">Development</option>
+                            <option value="Design">Design</option>
+                            <option value="Writing">Writing</option>
+                            <option value="Meetings">Meetings</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-6">
+                        <label for="modal-duration">Duration (Minutes) *</label>
+                        <input type="number" id="modal-duration" min="1" max="1440" required placeholder="e.g. 25">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-notes">Additional Notes / Accomplishments</label>
+                    <textarea id="modal-notes" rows="3" placeholder="Describe details, outcomes, or links to references..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-modal" class="modal-btn secondary">Discard</button>
+                    <button type="submit" class="modal-btn primary">Save Log Entry</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Tone Audio context initialize trigger for browsers that restrict autoplay -->
+    <div id="audio-consent-banner" class="audio-banner hidden">
+        <span>Enable professional synthesized chime notification sound?</span>
+        <button id="btn-enable-audio" class="banner-btn">Enable Sound</button>
+    </div>
+
+    <!-- App Logic -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

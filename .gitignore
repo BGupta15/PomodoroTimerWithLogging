@@ -1,0 +1,163 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#  Usually these written by a python script before a release
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nosenv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.nox/
+cov-report.xml
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.flatpak-builder/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or app, you might want to share your .python-version if you're
+#   using pyenv and micro-managing version numbers. For apps, check this in,
+#   for libraries, ignore it.
+# .python-version
+
+# pipenv
+#   According to Pipenv's documentation, Pipfile.lock contains the duplicate
+#   information of Pipfile, so it's a good idea to ignore it or not depending on
+#   whether you're working on an app or library.
+#   Pipfile.lock can be ignored if you wish.
+#   Pipfile.lock
+
+# poetry
+#   Similar to Pipenv, poetry lock file should be checked in for applications
+#   but might be ignored for libraries.
+#   poetry.lock
+
+# pdm
+#   Similar to Pipenv, pdm lock file should be checked in for applications
+#   but might be ignored for libraries.
+#   pdm.lock
+
+# virtualenv
+#   Useful for checking in virtual environment to git, but generally not recommended
+.venv/
+venv/
+ENV/
+env/
+ENV/lib/
+ENV/include/
+ENV/bin/
+ENV/local/
+ENV/src/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Local databases (SQLite databases used for local work logs)
+*.db
+*.sqlite
+*.sqlite3
+
+# Windows thumbnail cache and folder settings
+Thumbs.db
+ehthumbs.db
+Desktop.ini
